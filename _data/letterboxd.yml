@@ -1,3 +1,494 @@
-# Letterboxd reviews. Filled in automatically by scripts/fetch_feeds.py (hourly, via GitHub Actions); JSON is valid YAML.
-# Delete an entry here to hide it; add your own by hand without an "id".
-[]
+# Letterboxd reviews. Written by scripts/fetch_feeds.py from https://letterboxd.com/bro_romeo/rss/; JSON is valid YAML.
+# New entries are merged in automatically. To hide one, delete it here; add your own by hand without an "id".
+[
+  {
+    "id": "letterboxd-review-1611478140",
+    "title": "There Will Be Blood",
+    "year": 2007,
+    "reviewed": "2026-12-01T19:04:00Z",
+    "url": "https://letterboxd.com/bro_romeo/film/there-will-be-blood/",
+    "html": "<p>When someone said some movies feel real but There Will Be Blood feels like it was dug out of the ground I didn’t think they meant it that literally. Also Paul Dano ate with that sybau Quentin Tarantino</p>",
+    "rating": 4,
+    "watched": "2026-12-01"
+  },
+  {
+    "id": "letterboxd-review-1587669344",
+    "title": "In Bruges",
+    "year": 2008,
+    "reviewed": "2026-11-15T09:08:55Z",
+    "url": "https://letterboxd.com/bro_romeo/film/in-bruges/",
+    "html": "<p>I can’t believe this is top 3 Ralph Fiennes performances oat, totally out of left field in the best way possible (much like the entire movie).</p>",
+    "rating": 4,
+    "watched": "2026-11-15"
+  },
+  {
+    "id": "letterboxd-review-1586138516",
+    "title": "Wild Horse Nine",
+    "year": 2026,
+    "reviewed": "2026-11-14T13:33:04Z",
+    "url": "https://letterboxd.com/bro_romeo/film/wild-horse-nine/",
+    "html": "<p>Might edit this because literally everyone is either saying<br>- this film is amazing I love Martin McDonagh and John Malkovitch <br>- this is just In Bruges and is only a 3</p>",
+    "rating": 4.5,
+    "watched": "2026-11-14"
+  },
+  {
+    "id": "letterboxd-review-1580569472",
+    "title": "Clayface",
+    "year": 2026,
+    "reviewed": "2026-11-10T09:08:55Z",
+    "url": "https://letterboxd.com/bro_romeo/film/clayface/",
+    "html": "<p>Not the freakiest of body horror but so refreshingly different for DC</p>",
+    "rating": 3.5,
+    "watched": "2026-11-10"
+  },
+  {
+    "id": "letterboxd-review-1575792323",
+    "title": "The Uprising",
+    "year": 2026,
+    "reviewed": "2026-11-07T12:13:48Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-uprising-2026/",
+    "html": "<p>Aside from the 2026 ahh haircuts pretty serious stuff. Not Garfield’s best by a long shot but I don’t get the hate I found it gripping</p>",
+    "rating": 3,
+    "watched": "2026-11-07"
+  },
+  {
+    "id": "letterboxd-review-1573487268",
+    "title": "The Social Reckoning",
+    "year": 2026,
+    "reviewed": "2026-11-05T20:31:41Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-social-reckoning/",
+    "html": "<p>I wish this movie was a real fucking movie but unfortunately it just isn’t. </p><p>Social media is one of those things which has genuinely become one of the biggest issues due to how much of our attention it has captured and how it seeks to replace human interaction. It has become a cesspool of advertisements and ragebait which we all rationalise our use of. </p><p>You would think a movie titled The Social Reckoning would seriously address these issues. You would think Jeremy Strong would have the chance to be an excellent “ villain“. And instead you get a euphemised, undramatised retelling of how The Facebook Files were published, glossing completely over their content. </p><p>There are many allusions to COVID-19 and Donald Trump however neither are name dropped and instead they awkwardly dance around it in dialogue. The main character spends the entire movie realigning her morals and realising that Facebook is doing more harm than good, and yet the end of the movie makes it feel like Facebook just needed a little slap on the wrist. Oh, and there’s so many little cheap shots trying to reference the social network, which unlike this movie felt like it had real fucking emotional stakes and a clear picture to paint.</p><p>This movie had so much potential to be a gritty exposing picture that could genuinely raise awareness about how much this repurposed outlet for social interaction is ruining peoples lives. Instead, it completely refuses to reckon with that shows us the potential it had and proceeds to be so depressingly underwhelming.</p><p>Credit credit is due. It does clearly explain the few points it tries to convey about how Facebook’s algorithm works and creates conflict. Nevertheless, we just follow Francis Haugen’s story and get a lackluster nothing burger in terms of plot and messaging other than “people are too mean online let’s hope the government does something” 🤯</p>",
+    "rating": 1,
+    "watched": "2026-11-05"
+  },
+  {
+    "id": "letterboxd-review-1552733726",
+    "title": "Klara and the Sun",
+    "year": 2026,
+    "reviewed": "2026-10-24T21:10:56Z",
+    "url": "https://letterboxd.com/bro_romeo/film/klara-and-the-sun/",
+    "html": "<p>Fantastic movie absolutely terrific go go go watch it, especially loved the costume design.  have no idea why this movie isn’t talked about more</p><p>Book glazers are probably disappointed but this is still some of Taika Waititi’s best and a fun watch.</p>",
+    "rating": 4.5,
+    "watched": "2026-10-24"
+  },
+  {
+    "id": "letterboxd-review-1551906951",
+    "title": "Tenzing",
+    "year": 2026,
+    "reviewed": "2026-10-24T09:44:10Z",
+    "url": "https://letterboxd.com/bro_romeo/film/tenzing/",
+    "html": "<p>I like the part where he said he would climb the mountain and then did it</p>",
+    "rating": 2.5,
+    "watched": "2026-10-24"
+  },
+  {
+    "id": "letterboxd-review-1545357921",
+    "title": "Digger",
+    "year": 2026,
+    "reviewed": "2026-10-19T13:07:08Z",
+    "url": "https://letterboxd.com/bro_romeo/film/digger-2026/",
+    "html": "<p>Gotta love Riz Ahmed’s performance I mean the salmon scene is 🤌🤌🤌</p>",
+    "rating": 4,
+    "watched": "2026-10-19"
+  },
+  {
+    "id": "letterboxd-review-1545353271",
+    "title": "Coyote vs. Acme",
+    "year": 2026,
+    "reviewed": "2026-10-19T13:00:58Z",
+    "url": "https://letterboxd.com/bro_romeo/film/coyote-vs-acme/",
+    "html": "<p>Still can’t believe this movie has existed since 2023 and we only just got to watch it</p>",
+    "rating": 4,
+    "watched": "2026-10-19"
+  },
+  {
+    "id": "letterboxd-review-1521927701",
+    "title": "Magazine Dreams",
+    "year": 2023,
+    "reviewed": "2026-10-03T19:41:19Z",
+    "url": "https://letterboxd.com/bro_romeo/film/magazine-dreams/",
+    "html": "<p>The price to pay for glute striations 🥀</p>",
+    "rating": 4,
+    "watched": "2026-10-03"
+  },
+  {
+    "id": "letterboxd-review-1509214257",
+    "title": "The Empire Strikes Back",
+    "year": 1980,
+    "reviewed": "2026-09-24T21:15:06Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-empire-strikes-back/",
+    "html": "<p>Watched it in a cinema-concert thing and got shivers hearing the Imperial march I mean what the fuck more can you ask of a movie</p>",
+    "rating": 5,
+    "watched": "2026-09-24"
+  },
+  {
+    "id": "letterboxd-review-1473771818",
+    "title": "Challengers",
+    "year": 2024,
+    "reviewed": "2026-08-29T20:05:26Z",
+    "url": "https://letterboxd.com/bro_romeo/film/challengers/",
+    "html": "<p>Team Art</p>",
+    "rating": 3,
+    "watched": "2026-08-29"
+  },
+  {
+    "id": "letterboxd-review-1473348398",
+    "title": "The Menu",
+    "year": 2022,
+    "reviewed": "2026-08-29T14:35:04Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-menu-2022/",
+    "html": "<p>hamburger cheeseburger Big Mac whopper 🗣️🗣️🔥🔥‼️‼️</p>",
+    "rating": 2.5,
+    "watched": "2026-08-29"
+  },
+  {
+    "id": "letterboxd-review-1472212128",
+    "title": "Mean Girls",
+    "year": 2004,
+    "reviewed": "2026-08-28T19:39:55Z",
+    "url": "https://letterboxd.com/bro_romeo/film/mean-girls/",
+    "html": "<p>Your run of the mill high school comedy but with actually thought provoking satire 👏👏👏<br>Genuinely so fetch</p>",
+    "rating": 4.5,
+    "watched": "2026-08-28"
+  },
+  {
+    "id": "letterboxd-review-1472202894",
+    "title": "Good Will Hunting",
+    "year": 1997,
+    "reviewed": "2026-08-28T19:32:42Z",
+    "url": "https://letterboxd.com/bro_romeo/film/good-will-hunting/",
+    "html": "<p>It feels like Matt Damon's job is to be the unemployed bro atp</p>",
+    "rating": 4,
+    "watched": "2026-08-19"
+  },
+  {
+    "id": "letterboxd-review-1429083161",
+    "title": "The Odyssey",
+    "year": 2026,
+    "reviewed": "2026-08-02T15:33:59Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-odyssey-2026/",
+    "html": "<p>Me omw to honour the bros by going on an overdue honeymoon <br>Nah but genuinely I spent the entire movie being like “really?”</p>",
+    "rating": 3,
+    "watched": "2026-08-02"
+  },
+  {
+    "id": "letterboxd-review-1427362231",
+    "title": "How to Make a Killing",
+    "year": 2026,
+    "reviewed": "2026-08-01T20:06:11Z",
+    "url": "https://letterboxd.com/bro_romeo/film/how-to-make-a-killing-2026/",
+    "html": "<p>Based on the title you’d think it’s a movie about Glen Powell’s hair routine but ong it’s a crazy sleeper</p>",
+    "rating": 3.5,
+    "watched": "2026-08-01"
+  },
+  {
+    "id": "letterboxd-review-1421244116",
+    "title": "Spider-Man: Brand New Day",
+    "year": 2026,
+    "reviewed": "2026-07-29T16:20:05Z",
+    "url": "https://letterboxd.com/bro_romeo/film/spider-man-brand-new-day/",
+    "html": "<p>Literally everything I could’ve asked for and more. Feels like watching a comic book and that feels fucking awesome.</p>",
+    "rating": 4.5,
+    "watched": "2026-07-29"
+  },
+  {
+    "id": "letterboxd-review-1403391818",
+    "title": "The Sheep Detectives",
+    "year": 2026,
+    "reviewed": "2026-07-19T10:24:30Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-sheep-detectives/",
+    "html": "<p>First live action movie where 2 hours of CGI realistic animals never becomes unsettling. I’m impressed.</p>",
+    "rating": 4,
+    "watched": "2026-07-19"
+  },
+  {
+    "id": "letterboxd-review-1390190221",
+    "title": "Obsession",
+    "year": 2025,
+    "reviewed": "2026-07-10T22:34:55Z",
+    "url": "https://letterboxd.com/bro_romeo/film/obsession-2025/",
+    "html": "<p>Couldn’t sleep tonight because of this and will never watch a horror movie again 👍👍👍</p>",
+    "rating": 4.5,
+    "watched": "2026-07-10"
+  },
+  {
+    "id": "letterboxd-review-1384184802",
+    "title": "Superbad",
+    "year": 2007,
+    "reviewed": "2026-07-06T13:46:28Z",
+    "url": "https://letterboxd.com/bro_romeo/film/superbad/",
+    "html": "<p>We all know one bro who looks like mclovin and wishes this movie was lore accurate</p>",
+    "rating": 3,
+    "watched": "2026-07-06"
+  },
+  {
+    "id": "letterboxd-review-1384050087",
+    "title": "Pulp Fiction",
+    "year": 1994,
+    "reviewed": "2026-07-06T10:52:52Z",
+    "url": "https://letterboxd.com/bro_romeo/film/pulp-fiction/",
+    "html": "<p>Spent the entire movie wondering if that was Sam L’s real hair</p>",
+    "rating": 4,
+    "watched": "2026-07-06"
+  },
+  {
+    "id": "letterboxd-review-1379432269",
+    "title": "Supergirl",
+    "year": 2026,
+    "reviewed": "2026-07-03T10:42:31Z",
+    "url": "https://letterboxd.com/bro_romeo/film/supergirl-2026/",
+    "html": "<p>Rare James Gunn L soundtrack</p>",
+    "rating": 2.5,
+    "watched": "2026-07-03"
+  },
+  {
+    "id": "letterboxd-review-1370099174",
+    "title": "Babygirl",
+    "year": 2024,
+    "reviewed": "2026-06-26T16:40:30Z",
+    "url": "https://letterboxd.com/bro_romeo/film/babygirl-2024/",
+    "html": "<p>I thought this was like the Dominic Fike song so now I’m disappointed, turned on and weirded out. Still so much better than Wuthering Heights</p>",
+    "rating": 3.5,
+    "watched": "2026-06-26"
+  },
+  {
+    "id": "letterboxd-review-1353253796",
+    "title": "Office Romance",
+    "year": 2026,
+    "reviewed": "2026-06-13T07:13:32Z",
+    "url": "https://letterboxd.com/bro_romeo/film/office-romance-2026/",
+    "html": "<p>Funny to cast a rom-com with basically fucking Aphrodite and a literal bear but hey it’s a well executed formulaic rom com</p>",
+    "rating": 3,
+    "watched": "2026-06-13"
+  },
+  {
+    "id": "letterboxd-review-1353250706",
+    "title": "The Mandalorian and Grogu",
+    "year": 2026,
+    "reviewed": "2026-06-13T07:08:31Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-mandalorian-and-grogu/",
+    "html": "<p>Beautiful nothing burger of a movie but what else are you expecting.<br>The idea that Hutts’ aren’t actually built like that and all morbidly obese is hilarious though</p>",
+    "rating": 3,
+    "watched": "2026-06-13"
+  },
+  {
+    "id": "letterboxd-review-1353248889",
+    "title": "The Roses",
+    "year": 2025,
+    "reviewed": "2026-06-13T07:06:44Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-roses-2025/",
+    "html": "<p>Shout out to the kids for being the most mature people on the movie<br>The movie is meant to be hard to watch but the American characters made it fucking painful dear god just skip half their scenes.</p>",
+    "rating": 2.5,
+    "watched": "2026-06-13"
+  },
+  {
+    "id": "letterboxd-review-1317147633",
+    "title": "Pokémon Detective Pikachu",
+    "year": 2019,
+    "reviewed": "2026-05-15T23:20:14Z",
+    "url": "https://letterboxd.com/bro_romeo/film/pokemon-detective-pikachu/",
+    "html": "<p>There is no reason why this movie should be good and yet it is.</p><p>The filmography is pretty good, the VFX are honestly really well done, the dialogue makes it obvious for kids and is good thanks to Ryan Reynolds humor, but the plot holds weight for young adults and the whole looking after your kid thing is cool for parents. This movie aims to deliver a few simple things but executes them all surprisingly well. 3rd watch and I only appreciate it more and more</p>",
+    "rating": 4,
+    "watched": "2026-05-15"
+  },
+  {
+    "id": "letterboxd-review-1316888243",
+    "title": "The Devil Wears Prada 2",
+    "year": 2026,
+    "reviewed": "2026-05-15T19:49:34Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-devil-wears-prada-2/",
+    "html": "<p>Once again the boyfriend serves 0 purpose but this time the ending is even more of a cop-out</p><p>Outfits and Lady Gaga were everything but I mean you can never compare to the first one.</p>",
+    "rating": 3,
+    "watched": "2026-05-15"
+  },
+  {
+    "id": "letterboxd-review-1299682136",
+    "title": "Inception",
+    "year": 2010,
+    "reviewed": "2026-05-01T12:14:52Z",
+    "url": "https://letterboxd.com/bro_romeo/film/inception/",
+    "html": "<p>Ocean’s 11 but the writers took so much crack they went into limbo. not as good as other nolan films but fire nevertheless</p>",
+    "rating": 4,
+    "watched": "2026-05-01"
+  },
+  {
+    "id": "letterboxd-review-1294516328",
+    "title": "Michael",
+    "year": 2026,
+    "reviewed": "2026-04-26T18:50:01Z",
+    "url": "https://letterboxd.com/bro_romeo/film/michael-2026/",
+    "html": "<p>i’m honestly impressed that they managed to make the king of pop have stale white bread levels of character development</p>",
+    "rating": 1.5,
+    "watched": "2026-04-26"
+  },
+  {
+    "id": "letterboxd-review-1287530735",
+    "title": "The Drama",
+    "year": 2026,
+    "reviewed": "2026-04-20T15:52:56Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-drama/",
+    "html": "<p>Gripping and unique! I love when my favorite mentally ill actor does a movie with the Disney actress playing a mentally ill woman!</p>",
+    "rating": 4,
+    "watched": "2026-04-20"
+  },
+  {
+    "id": "letterboxd-review-1261630230",
+    "title": "Parasite",
+    "year": 2019,
+    "reviewed": "2026-03-31T21:51:22Z",
+    "url": "https://letterboxd.com/bro_romeo/film/parasite-2019/",
+    "html": "<p>technically perfect movie but in trying to be all encompassing feels unfocused at times. also least justified crashout in history bro just buy perfume</p>",
+    "rating": 4,
+    "watched": "2026-03-31"
+  },
+  {
+    "id": "letterboxd-review-1225730955",
+    "title": "Whiplash",
+    "year": 2014,
+    "reviewed": "2026-03-03T09:56:05Z",
+    "url": "https://letterboxd.com/bro_romeo/film/whiplash-2014/",
+    "html": "<p>fucking hell</p>",
+    "rating": 5,
+    "watched": "2026-03-03"
+  },
+  {
+    "id": "letterboxd-review-1212877208",
+    "title": "Wuthering Heights",
+    "year": 2026,
+    "reviewed": "2026-02-21T17:33:01Z",
+    "url": "https://letterboxd.com/bro_romeo/film/wuthering-heights-2026/",
+    "html": "<p>every piece of high school drama i’ve ever heard is more interesting than this</p>",
+    "rating": 1,
+    "watched": "2026-02-21"
+  },
+  {
+    "id": "letterboxd-review-1185671241",
+    "title": "Nuremberg",
+    "year": 2025,
+    "reviewed": "2026-02-01T17:48:10Z",
+    "url": "https://letterboxd.com/bro_romeo/film/nuremberg-2025/",
+    "html": "<p>I love that the nazis are chuds but goering is too eerily likeable…</p>",
+    "rating": 3,
+    "watched": "2026-02-01"
+  },
+  {
+    "id": "letterboxd-review-1168203451",
+    "title": "The Secret Agent",
+    "year": 2025,
+    "reviewed": "2026-01-21T07:32:51Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-secret-agent-2025/",
+    "html": "<p>You can tell it’s a Cannes movie when you know it’s good but can’t understand 1/3rd of it</p>",
+    "rating": 3.5,
+    "watched": "2026-01-21"
+  },
+  {
+    "id": "letterboxd-review-1135187225",
+    "title": "Anaconda",
+    "year": 2025,
+    "reviewed": "2026-01-02T20:30:58Z",
+    "url": "https://letterboxd.com/bro_romeo/film/anaconda-2025/",
+    "html": "<p>Legend tells of a legendary snake who couldn’t eat shit and lost to Jack Black in a golf cart</p>",
+    "rating": 2,
+    "watched": "2026-01-02"
+  },
+  {
+    "id": "letterboxd-review-1127865254",
+    "title": "Now You See Me: Now You Don't",
+    "year": 2025,
+    "reviewed": "2025-12-29T21:47:54Z",
+    "url": "https://letterboxd.com/bro_romeo/film/now-you-see-me-now-you-dont-2025/",
+    "html": "<p>fun movie, also Justice Smith &gt;&gt;&gt;&gt;&gt;&gt;</p>",
+    "rating": 4,
+    "watched": "2025-12-29"
+  },
+  {
+    "id": "letterboxd-review-1115005406",
+    "title": "The Usual Suspects",
+    "year": 1995,
+    "reviewed": "2025-12-22T11:36:33Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-usual-suspects/",
+    "html": "<p>Crazy twist and a classic but mildly overhyped.</p>",
+    "rating": 3,
+    "watched": "2025-12-22"
+  },
+  {
+    "id": "letterboxd-review-1115002874",
+    "title": "tick, tick... BOOM!",
+    "year": 2021,
+    "reviewed": "2025-12-22T11:33:19Z",
+    "url": "https://letterboxd.com/bro_romeo/film/tick-tick-boom-2021/",
+    "html": "<p>Lin Manuel and Andrew Garfield? My cinematic wet dream but unfortunately not like perfectly executed.</p>",
+    "rating": 4,
+    "watched": "2025-12-22"
+  },
+  {
+    "id": "letterboxd-review-1115000898",
+    "title": "Babylon",
+    "year": 2022,
+    "reviewed": "2025-12-22T11:30:43Z",
+    "url": "https://letterboxd.com/bro_romeo/film/babylon-2022/",
+    "html": "<p>If i was a cunt I’d say this movie is great because of “The misery in the exalted ecstasy displayed in all its putrid glory.” but i just found the elephant shit funny</p>",
+    "rating": 4.5,
+    "watched": "2025-12-22"
+  },
+  {
+    "id": "letterboxd-review-1114998366",
+    "title": "The Wild Robot",
+    "year": 2024,
+    "reviewed": "2025-12-22T11:27:18Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-wild-robot/",
+    "html": "<p>Cried 3 times watching this. Don’t ask just watch and feel it.</p>",
+    "rating": 5,
+    "watched": "2025-12-22"
+  },
+  {
+    "id": "letterboxd-review-1114997836",
+    "title": "Furiosa: A Mad Max Saga",
+    "year": 2024,
+    "reviewed": "2025-12-22T11:26:37Z",
+    "url": "https://letterboxd.com/bro_romeo/film/furiosa-a-mad-max-saga/",
+    "html": "<p>Great acting and way deeper than the other Mad Max movies. So glad I watched it.</p>",
+    "rating": 4.5,
+    "watched": "2025-12-22"
+  },
+  {
+    "id": "letterboxd-review-1114996474",
+    "title": "Kingsman: The Secret Service",
+    "year": 2014,
+    "reviewed": "2025-12-22T11:24:40Z",
+    "url": "https://letterboxd.com/bro_romeo/film/kingsman-the-secret-service/",
+    "html": "<p>prettty damn good. ain’t nothing like a well done action-comedy spy movie</p>",
+    "rating": 3.5,
+    "watched": "2025-12-22"
+  },
+  {
+    "id": "letterboxd-review-1114994652",
+    "title": "Ocean's Eleven",
+    "year": 2001,
+    "reviewed": "2025-12-22T11:22:17Z",
+    "url": "https://letterboxd.com/bro_romeo/film/oceans-eleven-2001/",
+    "html": "<p>Classy classic. Probably second best of the 4 and just timeless.</p>",
+    "rating": 3.5,
+    "watched": "2025-12-22"
+  },
+  {
+    "id": "letterboxd-review-1114993115",
+    "title": "The French Dispatch of the Liberty, Kansas Evening Sun",
+    "year": 2021,
+    "reviewed": "2025-12-22T11:20:10Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-french-dispatch-of-the-liberty-kansas/",
+    "html": "<p>Not his best but still good.</p>",
+    "rating": 3,
+    "watched": "2025-12-22"
+  },
+  {
+    "id": "letterboxd-review-1114992239",
+    "title": "The Suicide Squad",
+    "year": 2021,
+    "reviewed": "2025-12-22T11:18:57Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-suicide-squad/",
+    "html": "<p>Ratcatcher stan &lt;3</p>",
+    "rating": 3.5,
+    "watched": "2025-12-22"
+  }
+]
