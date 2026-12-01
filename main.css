@@ -1,0 +1,246 @@
+@font-face { font-family: "Libron"; src: url("../fonts/Libron-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Libron"; src: url("../fonts/Libron-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Libron"; src: url("../fonts/Libron-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "ToY"; src: url("../fonts/ToY-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+:root {
+  --ink: #29251f;
+  --ink-soft: #5e5548;
+  --paper: #f2eadb;
+  --paper-light: #fbf7ef;
+  --limestone: #c9b38c;
+  --gold: #b18a45;
+  --gold-light: #f0c85e;
+  --bronze: #573a20;
+  --font-body: "Libron", Georgia, serif;      /* default text */
+  --font-display: "Libron", Georgia, serif;
+  --font-relics: "Libron", Georgia, serif;    /* floating relics */
+  --font-title: "ToY", "Libron", Georgia, serif; /* pantheon titles */
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper-light); font: 17px/1.65 var(--font-body); }
+a { color: inherit; }
+.skip-link { position: absolute; left: -9999px; top: 1rem; z-index: 30; padding: .7rem 1rem; background: #fff; color: #111; }
+.skip-link:focus { left: 1rem; }
+.pantheon-page { overflow: hidden; background: #8bd7e4; }
+.pantheon { min-height: 100svh; }
+
+/* The scene (temple + ground) is always anchored to the bottom of the page and is as wide as the window.
+   It was extended sideways so the temple itself is about half the window width, centred. Whatever space is
+   left above is plain sky, which is where the loose relics float. */
+.pantheon-stage {
+  --sky: #8bd7e4;
+  --sw: 100vw;                                  /* scene width */
+  --sh: calc(var(--sw) * 1450 / 3268);          /* scene height (image is 3268 x 1450) */
+  position: relative; isolation: isolate; width: 100%; height: 100svh; overflow: hidden;
+  background: var(--sky);
+}
+.pantheon-scene { position: absolute; left: 50%; bottom: 0; width: var(--sw); height: var(--sh); transform: translateX(-50%); container-type: inline-size; }
+.architecture-image { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; animation: fade-in 1.2s ease-out both; }
+.atmosphere-grain {
+  position: fixed; inset: 0; z-index: 5; pointer-events: none; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+}
+
+/* Titles sit on the temple's frieze/architrave in two rows. Positions are % of the scene, so they stay on the stone at any size. */
+.inscription-nav { position: absolute; inset: 0; z-index: 4; animation: fade-in 1.6s .4s both; }
+.inscription-nav a {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%) rotate(3.4deg);
+  font: 400 2.2cqw/1 var(--font-title); letter-spacing: .01em; white-space: nowrap; text-decoration: none;
+  color: rgba(46, 26, 9, .9); -webkit-text-stroke: .04cqw currentColor;
+  text-shadow: 0 .07cqw 0 rgba(255, 224, 168, .32), 0 -.05cqw 0 rgba(28, 14, 4, .4);
+  transition: color .35s ease, text-shadow .35s ease;
+}
+.inscription-nav a:hover, .inscription-nav a:focus-visible {
+  color: #ffb000; outline: none;
+  text-shadow: 0 0 .7cqw rgba(255, 176, 0, .32), 0 .08cqw 0 rgba(90, 48, 0, .55);
+}
+.inscription-nav a:focus-visible { text-decoration: underline; text-underline-offset: .12em; }
+.t-recipes { --x: 41.68%; --y: 32.14%; }
+.t-social  { --x: 49.69%; --y: 33.22%; }
+.t-blog    { --x: 58.81%; --y: 34.41%; }
+.t-boards  { --x: 45.90%; --y: 37.67%; }
+.t-relics  { --x: 59.06%; --y: 39.42%; }
+
+/* Loose relics drift through the sky above the temple: no band, no pause, no glow, 0.5px outer stroke. */
+.loose-relics {
+  position: absolute; z-index: 4; left: 0; right: 0; top: max(calc((100svh - var(--sh)) / 2), 2rem); transform: translateY(-50%);
+  overflow: hidden; pointer-events: none; animation: fade-in 1.6s .8s both;
+}
+.ticker-track { display: flex; width: max-content; animation: ticker-scroll var(--dur, 60s) linear infinite; }
+.ticker-group { display: flex; flex: 0 0 auto; align-items: center; gap: 5vw; padding-right: 5vw; }
+.ticker-item {
+  display: inline-flex; align-items: center; gap: .7em; white-space: nowrap; pointer-events: auto;
+  color: #e1d83d; font: 400 clamp(15px, 1.5vw, 30px)/1.5 var(--font-relics); letter-spacing: .02em; text-decoration: none;
+  -webkit-text-stroke: 1px #000; paint-order: stroke fill;   /* fill is painted over the inner half, leaving a 0.5px outer stroke */
+  transition: color .25s ease;
+}
+.ticker-item:hover, .ticker-item:focus-visible { color: #f1ea6e; outline: none; }
+.ticker-dot { width: .42em; height: .42em; flex: 0 0 .42em; border-radius: 50%; background: #e1d83d; box-shadow: 0 0 0 .5px #000; }
+.dot-writing { background: #e8825a; }
+.dot-history { background: #9bbf7e; }
+.dot-books { background: #a99ee0; }
+.dot-oddities { background: #e1d83d; }
+
+#birds-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; opacity: .88; }
+@keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(var(--shift, -50%)); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Interior pages retain the quieter shared Jekyll layout. */
+body:not(.pantheon-page) { background: var(--paper-light); }
+.site-shell { position: relative; z-index: 1; overflow: hidden; }
+.site-header { min-height: 82px; padding: 0 clamp(1.2rem, 5vw, 5rem); display: flex; align-items: center; justify-content: space-between; gap: 2rem; background: rgba(34,30,25,.96); color: var(--paper-light); border-bottom: 1px solid rgba(223,197,142,.35); }
+.wordmark { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
+.wordmark-mark { color: var(--gold-light); font-size: 1.55rem; }
+.wordmark-text { font: 600 .85rem var(--font-display); letter-spacing: .11em; text-transform: uppercase; }
+.primary-nav { display: flex; flex-wrap: wrap; gap: clamp(.8rem, 2vw, 2rem); }
+.primary-nav a { color: #e8ddc8; font: 500 .68rem var(--font-display); letter-spacing: .09em; text-decoration: none; text-transform: uppercase; }
+.primary-nav a:hover, .primary-nav a:focus-visible { color: var(--gold-light); }
+.page-intro { padding: clamp(4rem, 9vw, 7rem) clamp(1.5rem, 10vw, 10rem); background: #e8decb; }
+.page-intro h1 { margin: 0; font: 500 clamp(2.5rem,5vw,4.5rem)/1.16 var(--font-display); }
+.page-intro > p:last-child { max-width: 600px; color: var(--ink-soft); }
+.eyebrow { margin: 0 0 1rem; color: var(--gold); font: 600 .68rem var(--font-display); letter-spacing: .19em; text-transform: uppercase; }
+.gold-link { display: inline-flex; align-items: center; gap: 1rem; padding: .85rem 0; color: #9c7437; border-bottom: 1px solid var(--gold); font: 600 .75rem var(--font-display); letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
+.site-footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.5rem clamp(1.5rem,5vw,5rem); background: #211e19; color: #d8cdb9; font-size: .8rem; }
+.site-footer a { color: var(--gold-light); text-decoration: none; }
+
+@media (max-width: 800px) {
+  .pantheon-stage { --sw: 190vw; }
+}
+@media (max-width: 700px) {
+  .site-header { align-items: flex-start; flex-direction: column; padding-top: 1.1rem; padding-bottom: 1.1rem; gap: 1rem; }
+  .primary-nav { gap: .7rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #birds-canvas { display: none; }
+  .architecture-image, .inscription-nav, .loose-relics { animation: none; }
+  .ticker-track { animation: none; }
+  .ticker-group:not(:first-child) { display: none; }
+}
+
+/* ===== Social & Diary: three vertical books on a parchment wall =====
+   Everything is scoped to the /social/ page (body.shelf-page / .shelf), so it cannot affect other pages.
+   Closed: three upright books side by side. Click a cover (anywhere but the logo) and it lifts open onto a
+   two-page spread while the other two slide to the sides. Click the wall, press Esc or use the round button
+   to close. The logo on each cover is a link to the profile. Left page = list of entries, right page = text. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+body.shelf-page { margin: 0; overflow: hidden; background: #5a3c17 url("../images/shelf-wallpaper.jpg") center / cover no-repeat; }
+
+.shelf {
+  --ease: cubic-bezier(.65, .02, .2, 1);
+  --dur: .95s;
+  --gap: 2.2vw;
+  --w: min(26vw, 41svh);      /* a closed book; its height is w x 1.699 (cover image is 883 x 1500) */
+  --ow: min(68vw, 110svh);    /* the open spread (image is 1800 x 1274) */
+  --aw: 10vw;                 /* a book pushed to the side while another is open */
+  position: relative; height: 100svh; overflow: hidden;
+}
+.shelf-stage { position: absolute; inset: 0; }
+
+.shelf-back, .shelf-close { position: absolute; z-index: 6; top: max(4.6rem, 9svh); }
+.shelf-back {
+  left: clamp(1rem, 3vw, 2.5rem); color: #3b2610; font: 400 .95rem/1 var(--font-body, Georgia, serif); letter-spacing: .06em; text-decoration: none;
+  text-shadow: 0 1px 0 rgba(255, 238, 190, .55); padding: .5rem .2rem; border-bottom: 1px solid transparent; transition: color .25s ease, border-color .25s ease;
+}
+.shelf-back:hover, .shelf-back:focus-visible { color: #8a5a10; border-bottom-color: currentColor; outline: none; }
+.shelf-close {
+  right: clamp(1rem, 3vw, 2.5rem); display: grid; place-items: center; width: 2.7rem; height: 2.7rem; padding: 0; cursor: pointer;
+  color: #f0dfb4; background: rgba(41, 28, 12, .88); border: 1px solid rgba(240, 200, 94, .6); border-radius: 50%;
+  opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s, background .25s ease;
+}
+.shelf-close svg { width: 1.1rem; height: 1.1rem; }
+.shelf-close:hover, .shelf-close:focus-visible { background: #291c0c; outline: none; box-shadow: 0 0 0 3px rgba(240, 200, 94, .55); }
+.shelf[data-open] .shelf-close { opacity: 1; visibility: visible; transition: opacity .3s ease .55s, visibility 0s .55s, background .25s ease; }
+.foil-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Each .book is a zero-height anchor on the centre line of the stage, moved with --x / --y.
+   Its width (--bw) sizes the spread; the cover (.book-face) is sized separately with --cw. */
+.book {
+  --x: 0px; --y: 0px; --rot: 0deg; --bw: var(--w); --cw: var(--w);
+  position: absolute; left: 50%; top: 50%; z-index: 1; width: var(--bw); height: 0; pointer-events: none;
+  transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--rot));
+  transition: width var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.book[data-i="0"] { --x: calc(var(--w) * -1 - var(--gap)); --rot: -1.2deg; }
+.book[data-i="1"] { --rot: .7deg; }
+.book[data-i="2"] { --x: calc(var(--w) + var(--gap)); --rot: 1deg; }
+
+/* Something is open: the others shrink and slide to the left and right of the spread. */
+.shelf[data-open] .book { --bw: var(--aw); --cw: var(--aw); --rot: 0deg; }
+.shelf[data-open] .book.is-open { --bw: var(--ow); --cw: var(--w); --x: 0px; --y: 0px; z-index: 2; }
+.shelf[data-open] .book[data-slot="left"]  { --x: calc(var(--ow) / -2 - var(--aw) / 2 - var(--gap)); --y: 0px; }
+.shelf[data-open] .book[data-slot="right"] { --x: calc(var(--ow) / 2 + var(--aw) / 2 + var(--gap)); --y: 0px; }
+
+/* The closed book: cover image + the click target + the logo link. */
+.book-face {
+  position: absolute; z-index: 1; width: var(--cw); aspect-ratio: 883 / 1500;
+  left: calc(50% - var(--cw) / 2); top: calc(var(--cw) * -.8495);      /* centred on the anchor (height = cw x 1.699) */
+  filter: drop-shadow(0 1.1vw 1.1vw rgba(36, 18, 2, .45)) drop-shadow(0 .15vw .3vw rgba(36, 18, 2, .5));
+  transition: width var(--dur) var(--ease), left var(--dur) var(--ease), top var(--dur) var(--ease), transform .35s ease;
+}
+.book:not(.is-open):hover .book-face { transform: translateY(-.7vw); }
+/* The cover is hinged on its left edge; the right edge swings open toward you. */
+.book-face .cover { position: absolute; inset: 0; transform-origin: 0 50%; backface-visibility: hidden; transition: transform var(--dur) var(--ease), opacity .4s ease; }
+.book-face .cover img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+.book.is-open .cover { transform: perspective(2200px) rotateY(-112deg); opacity: 0; transition: transform var(--dur) var(--ease), opacity .45s ease .4s; }
+
+.book-open {
+  position: absolute; inset: 0; z-index: 2; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: .6vw;
+  pointer-events: auto; -webkit-tap-highlight-color: transparent;
+}
+.book-open:focus-visible { outline: 3px solid var(--gold-light, #f0c85e); outline-offset: 4px; }
+.book-logo {
+  position: absolute; z-index: 3; left: 50%; top: 54%; width: 32%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+  pointer-events: auto; transform: translate(-50%, -50%);
+  filter: drop-shadow(0 .1vw 0 rgba(255, 244, 200, .4)) drop-shadow(0 -.08vw 0 rgba(40, 20, 0, .65)) drop-shadow(0 .2vw .35vw rgba(40, 20, 0, .55));
+  transition: filter .35s ease, opacity .2s ease;
+}
+.book-logo svg { display: block; width: 100%; height: 100%; }
+.book-logo path { transition: fill .35s ease; }
+.book-logo:hover, .book-logo:focus-visible { outline: none; }
+.book-logo:hover path, .book-logo:focus-visible path { fill: #ffb000; }
+.book-logo:hover, .book-logo:focus-visible {
+  filter: drop-shadow(0 0 .9vw rgba(255, 176, 0, .6)) drop-shadow(0 0 .3vw rgba(255, 176, 0, .55)) drop-shadow(0 .08vw 0 rgba(90, 48, 0, .55));
+}
+.book-logo:focus-visible { box-shadow: 0 0 0 3px var(--gold-light, #f0c85e); }
+.book.is-open .book-open, .book.is-open .book-logo { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility 0s .2s; }
+
+/* The inside: left page = list of entries, right page = the selected entry. Sizes follow the spread width (cqw). */
+.spread {
+  position: absolute; z-index: 0; left: 0; top: 0; width: 100%; aspect-ratio: 1800 / 1274; transform: translateY(-50%);
+  container-type: inline-size; color: #3a2713; font-family: var(--font-body, Georgia, serif);
+  filter: drop-shadow(0 1.1vw 1.1vw rgba(36, 18, 2, .45)) drop-shadow(0 .15vw .3vw rgba(36, 18, 2, .5));
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s ease, visibility 0s .3s;
+}
+.book.is-open .spread { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .5s ease .3s, visibility 0s; }
+.spread > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.spread .page { position: absolute; top: 9%; bottom: 9%; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(90, 58, 20, .4) transparent; }
+.spread .page-left { left: 9%; width: 36%; }
+.spread .page-right { right: 9%; width: 35%; padding-right: .5em; }
+
+.entries { margin: 0; padding: 0; list-style: none; }
+.entries li + li { border-top: 1px solid rgba(90, 58, 20, .5); }
+.entry {
+  display: block; width: 100%; margin: 0; padding: .6em 0 .6em .1em; border: 0; background: none; text-align: left; cursor: pointer;
+  color: inherit; font: 400 max(2.4cqw, 13px)/1.3 var(--font-body, Georgia, serif); transition: color .2s ease, padding-left .25s ease;
+}
+.entry:hover { color: #8a5a10; padding-left: .6em; }
+.entry[aria-current="true"] { color: #8a5a10; font-weight: 700; }
+.entry:focus-visible { outline: 2px solid #8a5a10; outline-offset: 2px; }
+
+.entry-text h2 { margin: 0 0 .5em; font: 700 max(2.4cqw, 13px)/1.2 var(--font-body, Georgia, serif); }
+.entry-text p { margin: 0 0 .7em; font-size: max(1.15cqw, 10px); line-height: 1.5; text-align: justify; hyphens: auto; }
+
+/* Portrait screens: three narrow books in a row; when one opens, the others go above and below the spread. */
+@media (max-aspect-ratio: 1/1) {
+  .shelf { --w: min(29vw, 41svh); --gap: 3vw; --ow: 96vw; --aw: min(24vw, 12svh); }
+  .shelf[data-open] .book[data-slot="left"]  { --x: 0px; --y: calc(var(--ow) / -2.826 - var(--aw) * .8495 - var(--gap)); }
+  .shelf[data-open] .book[data-slot="right"] { --x: 0px; --y: calc(var(--ow) / 2.826 + var(--aw) * .8495 + var(--gap)); }
+  .book-logo { width: 42%; }
+  .book-face, .spread { filter: drop-shadow(0 2.4vw 2.4vw rgba(36, 18, 2, .45)) drop-shadow(0 .3vw .6vw rgba(36, 18, 2, .5)); }
+  .shelf-back, .shelf-close { top: max(3.6rem, 8svh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book, .book-face, .cover, .spread, .book-logo, .shelf-close, .entry { transition-duration: .01s !important; transition-delay: 0s !important; }
+}
