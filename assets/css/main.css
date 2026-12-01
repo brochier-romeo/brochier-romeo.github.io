@@ -229,8 +229,8 @@ body.shelf-page { margin: 0; overflow: hidden; background: #5a3c17 url("../image
 .entry[aria-current="true"] { color: #8a5a10; font-weight: 700; }
 .entry:focus-visible { outline: 2px solid #8a5a10; outline-offset: 2px; }
 
-.entry-text h2 { margin: 0 0 .6em; font: 700 max(2.4cqw, 13px)/1.2 var(--font-body, Georgia, serif); }
-.entry-text p { margin: 0 0 .9em; font-size: max(1.3cqw, 10.5px); line-height: 1.6; text-align: justify; hyphens: auto; }
+.entry-text h2 { margin: 0 0 .5em; font: 700 max(2.4cqw, 13px)/1.2 var(--font-body, Georgia, serif); }
+.entry-text p { margin: 0 0 .7em; font-size: max(1.15cqw, 10px); line-height: 1.5; text-align: justify; hyphens: auto; }
 
 /* Portrait screens: three narrow books in a row; when one opens, the others go above and below the spread. */
 @media (max-aspect-ratio: 1/1) {
@@ -244,3 +244,50 @@ body.shelf-page { margin: 0; overflow: hidden; background: #5a3c17 url("../image
 @media (prefers-reduced-motion: reduce) {
   .book, .book-face, .cover, .spread, .book-logo, .shelf-close, .entry { transition-duration: .01s !important; transition-delay: 0s !important; }
 }
+
+/* ----- Letterboxd + Substack books: sort bar, star ratings, restacks in grey ----- */
+.spread .sort-bar { display: flex; align-items: center; gap: .7em; margin: 0 0 .6em; padding-bottom: .6em; border-bottom: 1px solid rgba(90, 58, 20, .5); font-size: max(1.25cqw, 10.5px); }
+.sort-label { font-size: .85em; letter-spacing: .08em; text-transform: uppercase; opacity: .75; white-space: nowrap; }
+
+/* Sort dropdown: a parchment button that opens a dark leather menu with gold type (same look as the close button). */
+.sort { position: relative; flex: 1; min-width: 0; }
+.sort-button {
+  display: flex; align-items: center; justify-content: space-between; gap: .6em; width: 100%; margin: 0; padding: .4em .7em;
+  font: inherit; text-align: left; color: #3a2713; cursor: pointer;
+  background: rgba(255, 246, 222, .5); border: 1px solid rgba(90, 58, 20, .55); border-radius: .4em;
+  transition: border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.sort-button:hover, .sort-button[aria-expanded="true"], .sort-button:focus-visible {
+  color: #8a5a10; border-color: #c98a10; outline: none; box-shadow: 0 0 .7em rgba(255, 176, 0, .32);
+}
+.sort-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sort-caret { flex: none; width: .5em; height: .5em; border: solid currentColor; border-width: 0 .13em .13em 0; transform: translateY(-.15em) rotate(45deg); transition: transform .2s ease; }
+.sort-button[aria-expanded="true"] .sort-caret { transform: translateY(.1em) rotate(-135deg); }
+.sort-menu {
+  position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + .35em); margin: 0; padding: .3em; list-style: none;
+  background: #2a1c0c; border: 1px solid rgba(240, 200, 94, .55); border-radius: .5em; box-shadow: 0 .8em 1.6em rgba(20, 10, 0, .45);
+}
+.sort-menu[hidden] { display: none; }
+.sort-menu:focus { outline: none; }
+.sort-menu li { position: relative; padding: .45em .7em .45em 1.7em; border-radius: .3em; color: #f0dfb4; font-size: .95em; line-height: 1.25; cursor: pointer; }
+.sort-menu li[aria-selected="true"] { color: #ffb000; }
+.sort-menu li[aria-selected="true"]::before { content: "\2713"; position: absolute; left: .6em; }
+.sort-menu li:hover, .sort-menu li.is-active { background: rgba(240, 200, 94, .16); }
+.entries-empty { margin: 1em 0 0; font-size: max(1.3cqw, 10.5px); font-style: italic; opacity: .7; }
+.entry-note { margin: 0 0 .9em; padding-left: .8em; border-left: 2px solid rgba(90, 58, 20, .45); font-size: max(1.15cqw, 10px); line-height: 1.5; font-style: italic; }
+
+.entry-title { display: block; }
+.entry-stars { display: block; margin-top: .1em; color: #b4740d; font-weight: 400; font-size: max(1.5cqw, 11px); line-height: 1.2; letter-spacing: .08em; }
+.entry-sub { display: block; margin-top: .15em; font-weight: 400; font-size: max(1.2cqw, 10px); line-height: 1.3; opacity: .8; }
+
+.entry-text .entry-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em .9em; margin: 0 0 .9em; font-size: max(1.15cqw, 10px); text-align: left; opacity: .85; }
+.entry-text .entry-meta .entry-stars { display: inline; margin: 0; font-size: 1.35em; }
+.entry-year { margin-left: .2em; font-size: .65em; font-weight: 400; opacity: .7; }
+.entry-text .entry-link { margin-top: 1em; text-align: left; }
+.entry-link a { color: #8a5a10; }
+
+/* Restacks (Substack book) are greyer than the author's own posts. */
+.entry.is-restack, .entry-text.is-restack { color: #6b675f; }
+.entry.is-restack:hover { color: #4b473f; }
+.entry.is-restack[aria-current="true"] { color: #4b473f; }
+.entry-text.is-restack .entry-link a { color: #5b574f; }

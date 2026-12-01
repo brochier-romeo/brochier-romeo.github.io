@@ -1,12 +1,16 @@
 name: Build and deploy Jekyll site
 
+# Rebuilds on every push, on demand (Actions tab > Run workflow), and once an hour so new Letterboxd reviews and
+# Substack posts / restacks show up on /social/ without you touching the repo.
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write      # lets the sync step save new entries back into _data/
   pages: write
   id-token: write
 
@@ -17,25 +21,56 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.gate.outputs.publish }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Sync Letterboxd and Substack
+        id: sync
+        run: |
+          python3 scripts/fetch_feeds.py
+          if [ -n "$(git status --porcelain _data)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add _data
+            git commit -m "Sync Letterboxd and Substack entries"
+            git push origin HEAD:main || echo "::warning::Could not push the synced entries; they are still part of this build."
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Decide whether to publish
+        id: gate
+        run: |
+          # Hourly runs only publish when something new came in; pushes and manual runs always publish.
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ steps.sync.outputs.changed }}" != "true" ]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Ruby
+        if: steps.gate.outputs.publish == 'true'
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
           bundler-cache: true
 
       - name: Build with Jekyll
+        if: steps.gate.outputs.publish == 'true'
         run: bundle exec jekyll build
 
       - name: Upload Pages artifact
+        if: steps.gate.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
+    if: needs.build.outputs.publish == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

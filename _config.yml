@@ -20,6 +20,7 @@ exclude:
   - package-lock.json
   - eleventy.config.js
   - src
+  - scripts
   - .github
   - .DS_Store
 

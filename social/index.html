@@ -24,6 +24,9 @@ permalink: /social/
   </defs>
 </svg>
 
+{% assign reviews = site.data.letterboxd | sort: "reviewed" | reverse %}
+{% assign posts = site.data.substack | sort: "date" | reverse %}
+
 <div class="shelf-stage">
 
   <!-- Book 1: Instagram -->
@@ -70,28 +73,44 @@ permalink: /social/
     <div class="spread">
       <img src="{{ '/assets/images/book-open.jpg' | relative_url }}" alt="" decoding="async" draggable="false">
       <div class="page page-left">
+        <div class="sort-bar">
+          <span class="sort-label" id="letterboxd-sort-label">Sort by</span>
+          <div class="sort">
+            <button class="sort-button" type="button" id="letterboxd-sort-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="letterboxd-sort-label letterboxd-sort-button">
+              <span class="sort-value">When reviewed</span><span class="sort-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="sort-menu" role="listbox" tabindex="-1" aria-labelledby="letterboxd-sort-label" hidden>
+              <li role="option" id="letterboxd-sort-0" data-value="reviewed-desc" aria-selected="true">When reviewed</li>
+              <li role="option" id="letterboxd-sort-1" data-value="reviewed-asc" aria-selected="false">Oldest first</li>
+              <li role="option" id="letterboxd-sort-2" data-value="title-asc" aria-selected="false">Film name</li>
+              <li role="option" id="letterboxd-sort-3" data-value="rating-desc" aria-selected="false">Highest rating</li>
+              <li role="option" id="letterboxd-sort-4" data-value="rating-asc" aria-selected="false">Lowest rating</li>
+              <li role="option" id="letterboxd-sort-5" data-value="year-desc" aria-selected="false">Release date (newest)</li>
+              <li role="option" id="letterboxd-sort-6" data-value="year-asc" aria-selected="false">Release date (oldest)</li>
+            </ul>
+          </div>
+        </div>
         <ul class="entries">
-          <li><button class="entry" type="button" data-target="letterboxd-1" aria-current="true">Entry 1</button></li>
-          <li><button class="entry" type="button" data-target="letterboxd-2">Entry 2</button></li>
-          <li><button class="entry" type="button" data-target="letterboxd-3">Entry 3</button></li>
+          {% for r in reviews %}
+          <li data-title="{{ r.title | escape }}" data-year="{{ r.year }}" data-rating="{{ r.rating }}" data-reviewed="{{ r.reviewed | date: '%Y%m%d%H%M%S' }}">
+            <button class="entry" type="button" data-target="letterboxd-{{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>
+              <span class="entry-title">{{ r.title }}</span>
+              {% if r.rating %}{% assign full = r.rating | floor %}{% assign frac = r.rating | minus: full %}<span class="entry-stars" role="img" aria-label="{{ r.rating }} out of 5">{% for i in (1..full) %}★{% endfor %}{% if frac > 0 %}½{% endif %}</span>{% endif %}
+            </button>
+          </li>
+          {% endfor %}
         </ul>
+        {% if reviews.size == 0 %}<p class="entries-empty">No reviews yet.</p>{% endif %}
       </div>
       <div class="page page-right" aria-live="polite">
-        <article class="entry-text" id="letterboxd-1">
-          <h2>Entry 1</h2>
-          <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti. Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint.</p>
-          <p>Cras mattis consectetur purus sit amet fermentum, donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum, aenean lacinia bibendum nulla sed consectetur. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.</p>
+        {% for r in reviews %}
+        <article class="entry-text" id="letterboxd-{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}>
+          <h2>{{ r.title }}{% if r.year != "" %} <span class="entry-year">{{ r.year }}</span>{% endif %}</h2>
+          <p class="entry-meta">{% if r.rating %}{% assign full = r.rating | floor %}{% assign frac = r.rating | minus: full %}<span class="entry-stars" role="img" aria-label="{{ r.rating }} out of 5">{% for i in (1..full) %}★{% endfor %}{% if frac > 0 %}½{% endif %}</span>{% endif %} <span>Reviewed {{ r.reviewed | date: "%-d %B %Y" }}</span>{% if r.rewatch %} <span>Rewatch</span>{% endif %}</p>
+          {% if r.html %}{{ r.html }}{% elsif r.text %}{{ r.text | markdownify }}{% endif %}
+          {% if r.url %}<p class="entry-link"><a href="{{ r.url }}" target="_blank" rel="noopener noreferrer">View on Letterboxd ↗</a></p>{% endif %}
         </article>
-        <article class="entry-text" id="letterboxd-2" hidden>
-          <h2>Entry 2</h2>
-          <p>Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint. Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat.</p>
-          <p>Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Curabitur blandit tempus porttitor, nullam quis risus eget urna mollis ornare vel eu leo. Etiam porta sem malesuada magna mollis euismod, praesent commodo cursus magna.</p>
-        </article>
-        <article class="entry-text" id="letterboxd-3" hidden>
-          <h2>Entry 3</h2>
-          <p>Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.</p>
-          <p>Etiam porta sem malesuada magna mollis euismod, praesent commodo cursus magna. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-        </article>
+        {% endfor %}
       </div>
     </div>
     <div class="book-face">
@@ -111,27 +130,27 @@ permalink: /social/
       <img src="{{ '/assets/images/book-open.jpg' | relative_url }}" alt="" decoding="async" draggable="false">
       <div class="page page-left">
         <ul class="entries">
-          <li><button class="entry" type="button" data-target="substack-1" aria-current="true">Entry 1</button></li>
-          <li><button class="entry" type="button" data-target="substack-2">Entry 2</button></li>
-          <li><button class="entry" type="button" data-target="substack-3">Entry 3</button></li>
+          {% for p in posts %}
+          <li>
+            <button class="entry{% if p.kind == 'restack' %} is-restack{% endif %}" type="button" data-target="substack-{{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>
+              <span class="entry-title">{{ p.title }}</span>
+              <span class="entry-sub">{% if p.kind == 'restack' %}Restack{% if p.author != "" and p.author %} · {{ p.author }}{% endif %}{% else %}Post{% endif %} · {{ p.date | date: "%-d %b %Y" }}</span>
+            </button>
+          </li>
+          {% endfor %}
         </ul>
+        {% if posts.size == 0 %}<p class="entries-empty">No posts yet.</p>{% endif %}
       </div>
       <div class="page page-right" aria-live="polite">
-        <article class="entry-text" id="substack-1">
-          <h2>Entry 1</h2>
-          <p>Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Cras mattis consectetur purus sit amet fermentum, donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum, aenean lacinia bibendum nulla sed consectetur.</p>
-          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        {% for p in posts %}
+        <article class="entry-text{% if p.kind == 'restack' %} is-restack{% endif %}" id="substack-{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}>
+          <h2>{{ p.title }}</h2>
+          <p class="entry-meta">{% if p.kind == 'restack' %}<span>Restacked{% if p.author != "" and p.author %} from {{ p.author }}{% endif %}</span>{% else %}<span>Post</span>{% endif %} <span>{{ p.date | date: "%-d %B %Y" }}</span></p>
+          {% if p.note %}<blockquote class="entry-note">{{ p.note | escape }}</blockquote>{% endif %}
+          {% if p.html %}{{ p.html }}{% elsif p.text %}{{ p.text | markdownify }}{% elsif p.excerpt %}<p>{{ p.excerpt | escape }}</p>{% endif %}
+          {% if p.url %}<p class="entry-link"><a href="{{ p.url }}" target="_blank" rel="noopener noreferrer">{% if p.kind == 'restack' %}Read the original{% else %}Read on Substack{% endif %} ↗</a></p>{% endif %}
         </article>
-        <article class="entry-text" id="substack-2" hidden>
-          <h2>Entry 2</h2>
-          <p>Maecenas faucibus mollis interdum, aenean lacinia bibendum nulla sed consectetur. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Curabitur blandit tempus porttitor, nullam quis risus eget urna mollis ornare vel eu leo.</p>
-          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos.</p>
-        </article>
-        <article class="entry-text" id="substack-3" hidden>
-          <h2>Entry 3</h2>
-          <p>Curabitur blandit tempus porttitor, nullam quis risus eget urna mollis ornare vel eu leo. Etiam porta sem malesuada magna mollis euismod, praesent commodo cursus magna. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-          <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti.</p>
-        </article>
+        {% endfor %}
       </div>
     </div>
     <div class="book-face">
