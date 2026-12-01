@@ -118,3 +118,129 @@ body:not(.pantheon-page) { background: var(--paper-light); }
   .ticker-track { animation: none; }
   .ticker-group:not(:first-child) { display: none; }
 }
+
+/* ===== Social & Diary: three vertical books on a parchment wall =====
+   Everything is scoped to the /social/ page (body.shelf-page / .shelf), so it cannot affect other pages.
+   Closed: three upright books side by side. Click a cover (anywhere but the logo) and it lifts open onto a
+   two-page spread while the other two slide to the sides. Click the wall, press Esc or use the round button
+   to close. The logo on each cover is a link to the profile. Left page = list of entries, right page = text. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+body.shelf-page { margin: 0; overflow: hidden; background: #5a3c17 url("../images/shelf-wallpaper.jpg") center / cover no-repeat; }
+
+.shelf {
+  --ease: cubic-bezier(.65, .02, .2, 1);
+  --dur: .95s;
+  --gap: 2.2vw;
+  --w: min(26vw, 41svh);      /* a closed book; its height is w x 1.699 (cover image is 883 x 1500) */
+  --ow: min(68vw, 110svh);    /* the open spread (image is 1800 x 1274) */
+  --aw: 10vw;                 /* a book pushed to the side while another is open */
+  position: relative; height: 100svh; overflow: hidden;
+}
+.shelf-stage { position: absolute; inset: 0; }
+
+.shelf-back, .shelf-close { position: absolute; z-index: 6; top: max(4.6rem, 9svh); }
+.shelf-back {
+  left: clamp(1rem, 3vw, 2.5rem); color: #3b2610; font: 400 .95rem/1 var(--font-body, Georgia, serif); letter-spacing: .06em; text-decoration: none;
+  text-shadow: 0 1px 0 rgba(255, 238, 190, .55); padding: .5rem .2rem; border-bottom: 1px solid transparent; transition: color .25s ease, border-color .25s ease;
+}
+.shelf-back:hover, .shelf-back:focus-visible { color: #8a5a10; border-bottom-color: currentColor; outline: none; }
+.shelf-close {
+  right: clamp(1rem, 3vw, 2.5rem); display: grid; place-items: center; width: 2.7rem; height: 2.7rem; padding: 0; cursor: pointer;
+  color: #f0dfb4; background: rgba(41, 28, 12, .88); border: 1px solid rgba(240, 200, 94, .6); border-radius: 50%;
+  opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s, background .25s ease;
+}
+.shelf-close svg { width: 1.1rem; height: 1.1rem; }
+.shelf-close:hover, .shelf-close:focus-visible { background: #291c0c; outline: none; box-shadow: 0 0 0 3px rgba(240, 200, 94, .55); }
+.shelf[data-open] .shelf-close { opacity: 1; visibility: visible; transition: opacity .3s ease .55s, visibility 0s .55s, background .25s ease; }
+.foil-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Each .book is a zero-height anchor on the centre line of the stage, moved with --x / --y.
+   Its width (--bw) sizes the spread; the cover (.book-face) is sized separately with --cw. */
+.book {
+  --x: 0px; --y: 0px; --rot: 0deg; --bw: var(--w); --cw: var(--w);
+  position: absolute; left: 50%; top: 50%; z-index: 1; width: var(--bw); height: 0; pointer-events: none;
+  transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--rot));
+  transition: width var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.book[data-i="0"] { --x: calc(var(--w) * -1 - var(--gap)); --rot: -1.2deg; }
+.book[data-i="1"] { --rot: .7deg; }
+.book[data-i="2"] { --x: calc(var(--w) + var(--gap)); --rot: 1deg; }
+
+/* Something is open: the others shrink and slide to the left and right of the spread. */
+.shelf[data-open] .book { --bw: var(--aw); --cw: var(--aw); --rot: 0deg; }
+.shelf[data-open] .book.is-open { --bw: var(--ow); --cw: var(--w); --x: 0px; --y: 0px; z-index: 2; }
+.shelf[data-open] .book[data-slot="left"]  { --x: calc(var(--ow) / -2 - var(--aw) / 2 - var(--gap)); --y: 0px; }
+.shelf[data-open] .book[data-slot="right"] { --x: calc(var(--ow) / 2 + var(--aw) / 2 + var(--gap)); --y: 0px; }
+
+/* The closed book: cover image + the click target + the logo link. */
+.book-face {
+  position: absolute; z-index: 1; width: var(--cw); aspect-ratio: 883 / 1500;
+  left: calc(50% - var(--cw) / 2); top: calc(var(--cw) * -.8495);      /* centred on the anchor (height = cw x 1.699) */
+  filter: drop-shadow(0 1.1vw 1.1vw rgba(36, 18, 2, .45)) drop-shadow(0 .15vw .3vw rgba(36, 18, 2, .5));
+  transition: width var(--dur) var(--ease), left var(--dur) var(--ease), top var(--dur) var(--ease), transform .35s ease;
+}
+.book:not(.is-open):hover .book-face { transform: translateY(-.7vw); }
+/* The cover is hinged on its left edge; the right edge swings open toward you. */
+.book-face .cover { position: absolute; inset: 0; transform-origin: 0 50%; backface-visibility: hidden; transition: transform var(--dur) var(--ease), opacity .4s ease; }
+.book-face .cover img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+.book.is-open .cover { transform: perspective(2200px) rotateY(-112deg); opacity: 0; transition: transform var(--dur) var(--ease), opacity .45s ease .4s; }
+
+.book-open {
+  position: absolute; inset: 0; z-index: 2; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: .6vw;
+  pointer-events: auto; -webkit-tap-highlight-color: transparent;
+}
+.book-open:focus-visible { outline: 3px solid var(--gold-light, #f0c85e); outline-offset: 4px; }
+.book-logo {
+  position: absolute; z-index: 3; left: 50%; top: 54%; width: 32%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+  pointer-events: auto; transform: translate(-50%, -50%);
+  filter: drop-shadow(0 .1vw 0 rgba(255, 244, 200, .4)) drop-shadow(0 -.08vw 0 rgba(40, 20, 0, .65)) drop-shadow(0 .2vw .35vw rgba(40, 20, 0, .55));
+  transition: filter .35s ease, opacity .2s ease;
+}
+.book-logo svg { display: block; width: 100%; height: 100%; }
+.book-logo path { transition: fill .35s ease; }
+.book-logo:hover, .book-logo:focus-visible { outline: none; }
+.book-logo:hover path, .book-logo:focus-visible path { fill: #ffb000; }
+.book-logo:hover, .book-logo:focus-visible {
+  filter: drop-shadow(0 0 .9vw rgba(255, 176, 0, .6)) drop-shadow(0 0 .3vw rgba(255, 176, 0, .55)) drop-shadow(0 .08vw 0 rgba(90, 48, 0, .55));
+}
+.book-logo:focus-visible { box-shadow: 0 0 0 3px var(--gold-light, #f0c85e); }
+.book.is-open .book-open, .book.is-open .book-logo { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility 0s .2s; }
+
+/* The inside: left page = list of entries, right page = the selected entry. Sizes follow the spread width (cqw). */
+.spread {
+  position: absolute; z-index: 0; left: 0; top: 0; width: 100%; aspect-ratio: 1800 / 1274; transform: translateY(-50%);
+  container-type: inline-size; color: #3a2713; font-family: var(--font-body, Georgia, serif);
+  filter: drop-shadow(0 1.1vw 1.1vw rgba(36, 18, 2, .45)) drop-shadow(0 .15vw .3vw rgba(36, 18, 2, .5));
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s ease, visibility 0s .3s;
+}
+.book.is-open .spread { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .5s ease .3s, visibility 0s; }
+.spread > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.spread .page { position: absolute; top: 9%; bottom: 9%; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(90, 58, 20, .4) transparent; }
+.spread .page-left { left: 9%; width: 36%; }
+.spread .page-right { right: 9%; width: 35%; padding-right: .5em; }
+
+.entries { margin: 0; padding: 0; list-style: none; }
+.entries li + li { border-top: 1px solid rgba(90, 58, 20, .5); }
+.entry {
+  display: block; width: 100%; margin: 0; padding: .6em 0 .6em .1em; border: 0; background: none; text-align: left; cursor: pointer;
+  color: inherit; font: 400 max(2.4cqw, 13px)/1.3 var(--font-body, Georgia, serif); transition: color .2s ease, padding-left .25s ease;
+}
+.entry:hover { color: #8a5a10; padding-left: .6em; }
+.entry[aria-current="true"] { color: #8a5a10; font-weight: 700; }
+.entry:focus-visible { outline: 2px solid #8a5a10; outline-offset: 2px; }
+
+.entry-text h2 { margin: 0 0 .6em; font: 700 max(2.4cqw, 13px)/1.2 var(--font-body, Georgia, serif); }
+.entry-text p { margin: 0 0 .9em; font-size: max(1.3cqw, 10.5px); line-height: 1.6; text-align: justify; hyphens: auto; }
+
+/* Portrait screens: three narrow books in a row; when one opens, the others go above and below the spread. */
+@media (max-aspect-ratio: 1/1) {
+  .shelf { --w: min(29vw, 41svh); --gap: 3vw; --ow: 96vw; --aw: min(24vw, 12svh); }
+  .shelf[data-open] .book[data-slot="left"]  { --x: 0px; --y: calc(var(--ow) / -2.826 - var(--aw) * .8495 - var(--gap)); }
+  .shelf[data-open] .book[data-slot="right"] { --x: 0px; --y: calc(var(--ow) / 2.826 + var(--aw) * .8495 + var(--gap)); }
+  .book-logo { width: 42%; }
+  .book-face, .spread { filter: drop-shadow(0 2.4vw 2.4vw rgba(36, 18, 2, .45)) drop-shadow(0 .3vw .6vw rgba(36, 18, 2, .5)); }
+  .shelf-back, .shelf-close { top: max(3.6rem, 8svh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book, .book-face, .cover, .spread, .book-logo, .shelf-close, .entry { transition-duration: .01s !important; transition-delay: 0s !important; }
+}

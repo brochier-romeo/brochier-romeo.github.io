@@ -1,0 +1,148 @@
+---
+layout: shelf
+title: "Social & Diary"
+description: "Three books on a shelf: pictures, films and long-form writing."
+permalink: /social/
+---
+
+<h1 class="visually-hidden">Social &amp; Diary</h1>
+
+<a class="shelf-back" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> The Pantheon</a>
+<button class="shelf-close" type="button" aria-label="Close the book">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+</button>
+
+<!-- Shared gold-foil gradient used by the three logos. -->
+<svg class="foil-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0b8"/>
+      <stop offset=".45" stop-color="#e2b955"/>
+      <stop offset=".75" stop-color="#c99a3c"/>
+      <stop offset="1" stop-color="#f6dd92"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="shelf-stage">
+
+  <!-- Book 1: Instagram -->
+  <div class="book" id="book-instagram" data-i="0">
+    <div class="spread">
+      <img src="{{ '/assets/images/book-open.jpg' | relative_url }}" alt="" decoding="async" draggable="false">
+      <div class="page page-left">
+        <ul class="entries">
+          <li><button class="entry" type="button" data-target="instagram-1" aria-current="true">Trip to Lausanne</button></li>
+          <li><button class="entry" type="button" data-target="instagram-2">Entry 2</button></li>
+          <li><button class="entry" type="button" data-target="instagram-3">Entry 3</button></li>
+        </ul>
+      </div>
+      <div class="page page-right" aria-live="polite">
+        <article class="entry-text" id="instagram-1">
+          <h2>Trip to Lausanne</h2>
+          <p>I'm a firm believer in chosen families. Bonds are forged by spending time together and after a certain amount of shared moments, life just feels more complete with some people, no matter what it throws at you two in those moments.</p><p>I took the most nightmarish flixbus to get to Lausanne, Bing Dwen Dwen and I got lost on our hikes and had to backtrack our steps and our nice Indian restaurant meal (though it was the best food I'd had in 3 months) had disappointingly small sized portions. Not to mention I dont know how anyone lives in switzerland it feels like if hell froze over and was run by big pharma and Mister Migros.</p><p>That doesn't take away from the fact it was one of the nicest trips I'd ever had. The fact we both got the chance to be in each others' lives at a time where things can very easily feel lonely or overwhelming made the bond we have even more rock solid than it already was. I have no idea what I'd do without Bing Dwen Dwen, and though most of our friendship has been maintained online, having your constant presence in my life is something I'll be eternally grateful for. You aren't just my bro, you're my brother, and I couldn't have asked for a better one.</p> <p>Can't wait to see who you become Bing Dwen Dwen,</p> <p>Love, <br>Romeo.</p>
+        </article>
+        <article class="entry-text" id="instagram-2" hidden>
+          <h2>Entry 2</h2>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.</p>
+          <p>Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur.</p>
+        </article>
+        <article class="entry-text" id="instagram-3" hidden>
+          <h2>Entry 3</h2>
+          <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.</p>
+          <p>Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Cras mattis consectetur purus sit amet fermentum, donec ullamcorper nulla non metus auctor fringilla.</p>
+        </article>
+      </div>
+    </div>
+    <div class="book-face">
+      <div class="cover">
+        <img src="{{ '/assets/images/book-instagram.webp' | relative_url }}" alt="" decoding="async" draggable="false">
+      </div>
+      <button class="book-open" type="button" aria-expanded="false" aria-label="Open the Instagram book"></button>
+      <a class="book-logo" href="https://www.instagram.com/bro._romeo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @bro._romeo (opens in a new tab)" title="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#foil)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Book 2: Letterboxd -->
+  <div class="book" id="book-letterboxd" data-i="1">
+    <div class="spread">
+      <img src="{{ '/assets/images/book-open.jpg' | relative_url }}" alt="" decoding="async" draggable="false">
+      <div class="page page-left">
+        <ul class="entries">
+          <li><button class="entry" type="button" data-target="letterboxd-1" aria-current="true">Entry 1</button></li>
+          <li><button class="entry" type="button" data-target="letterboxd-2">Entry 2</button></li>
+          <li><button class="entry" type="button" data-target="letterboxd-3">Entry 3</button></li>
+        </ul>
+      </div>
+      <div class="page page-right" aria-live="polite">
+        <article class="entry-text" id="letterboxd-1">
+          <h2>Entry 1</h2>
+          <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti. Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint.</p>
+          <p>Cras mattis consectetur purus sit amet fermentum, donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum, aenean lacinia bibendum nulla sed consectetur. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.</p>
+        </article>
+        <article class="entry-text" id="letterboxd-2" hidden>
+          <h2>Entry 2</h2>
+          <p>Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint. Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat.</p>
+          <p>Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Curabitur blandit tempus porttitor, nullam quis risus eget urna mollis ornare vel eu leo. Etiam porta sem malesuada magna mollis euismod, praesent commodo cursus magna.</p>
+        </article>
+        <article class="entry-text" id="letterboxd-3" hidden>
+          <h2>Entry 3</h2>
+          <p>Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.</p>
+          <p>Etiam porta sem malesuada magna mollis euismod, praesent commodo cursus magna. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </article>
+      </div>
+    </div>
+    <div class="book-face">
+      <div class="cover">
+        <img src="{{ '/assets/images/book-letterboxd.webp' | relative_url }}" alt="" decoding="async" draggable="false">
+      </div>
+      <button class="book-open" type="button" aria-expanded="false" aria-label="Open the Letterboxd book"></button>
+      <a class="book-logo" href="https://letterboxd.com/bro_romeo/" target="_blank" rel="noopener noreferrer" aria-label="Letterboxd: bro_romeo (opens in a new tab)" title="Letterboxd">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#foil)" d="M8.224 14.352a4.447 4.447 0 0 1-3.775 2.092C1.992 16.444 0 14.454 0 12s1.992-4.444 4.45-4.444c1.592 0 2.988.836 3.774 2.092-.427.682-.673 1.488-.673 2.352s.246 1.67.673 2.352zM15.101 12c0-.864.247-1.67.674-2.352-.786-1.256-2.183-2.092-3.775-2.092s-2.989.836-3.775 2.092c.427.682.674 1.488.674 2.352s-.247 1.67-.674 2.352c.786 1.256 2.183 2.092 3.775 2.092s2.989-.836 3.775-2.092A4.42 4.42 0 0 1 15.1 12zm4.45-4.444a4.447 4.447 0 0 0-3.775 2.092c.427.682.673 1.488.673 2.352s-.246 1.67-.673 2.352a4.447 4.447 0 0 0 3.775 2.092C22.008 16.444 24 14.454 24 12s-1.992-4.444-4.45-4.444z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Book 3: Substack -->
+  <div class="book" id="book-substack" data-i="2">
+    <div class="spread">
+      <img src="{{ '/assets/images/book-open.jpg' | relative_url }}" alt="" decoding="async" draggable="false">
+      <div class="page page-left">
+        <ul class="entries">
+          <li><button class="entry" type="button" data-target="substack-1" aria-current="true">Entry 1</button></li>
+          <li><button class="entry" type="button" data-target="substack-2">Entry 2</button></li>
+          <li><button class="entry" type="button" data-target="substack-3">Entry 3</button></li>
+        </ul>
+      </div>
+      <div class="page page-right" aria-live="polite">
+        <article class="entry-text" id="substack-1">
+          <h2>Entry 1</h2>
+          <p>Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Cras mattis consectetur purus sit amet fermentum, donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum, aenean lacinia bibendum nulla sed consectetur.</p>
+          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        </article>
+        <article class="entry-text" id="substack-2" hidden>
+          <h2>Entry 2</h2>
+          <p>Maecenas faucibus mollis interdum, aenean lacinia bibendum nulla sed consectetur. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Curabitur blandit tempus porttitor, nullam quis risus eget urna mollis ornare vel eu leo.</p>
+          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos.</p>
+        </article>
+        <article class="entry-text" id="substack-3" hidden>
+          <h2>Entry 3</h2>
+          <p>Curabitur blandit tempus porttitor, nullam quis risus eget urna mollis ornare vel eu leo. Etiam porta sem malesuada magna mollis euismod, praesent commodo cursus magna. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti.</p>
+        </article>
+      </div>
+    </div>
+    <div class="book-face">
+      <div class="cover">
+        <img src="{{ '/assets/images/book-substack.webp' | relative_url }}" alt="" decoding="async" draggable="false">
+      </div>
+      <button class="book-open" type="button" aria-expanded="false" aria-label="Open the Substack book"></button>
+      <a class="book-logo" href="https://substack.com/@broromeo" target="_blank" rel="noopener noreferrer" aria-label="Substack: @broromeo (opens in a new tab)" title="Substack">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#foil)" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+      </a>
+    </div>
+  </div>
+
+</div>
