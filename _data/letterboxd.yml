@@ -2,6 +2,16 @@
 # New entries are merged in automatically. To hide one, delete it here; add your own by hand without an "id".
 [
   {
+    "id": "letterboxd-review-1620305231",
+    "title": "Moonrise Kingdom",
+    "year": 2012,
+    "reviewed": "2026-12-07T21:19:49Z",
+    "url": "https://letterboxd.com/bro_romeo/film/moonrise-kingdom/",
+    "html": "<p>Can’t get over Tilda Swinton doing an American accent!!</p>",
+    "rating": 4.5,
+    "watched": "2026-12-07"
+  },
+  {
     "id": "letterboxd-review-1611478140",
     "title": "There Will Be Blood",
     "year": 2007,
