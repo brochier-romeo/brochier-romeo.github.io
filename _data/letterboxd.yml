@@ -2,6 +2,16 @@
 # New entries are merged in automatically. To hide one, delete it here; add your own by hand without an "id".
 [
   {
+    "id": "letterboxd-review-1625939257",
+    "title": "Wildwood",
+    "year": 2026,
+    "reviewed": "2026-12-11T23:13:57Z",
+    "url": "https://letterboxd.com/bro_romeo/film/wildwood-2026/",
+    "html": "<p>I like how there’s moments where you’re like “eh idk how much I like stop motion it’s kinda weird” and then they proceed to pull Avengers Endgame level fight scenes</p>",
+    "rating": 4,
+    "watched": "2026-12-11"
+  },
+  {
     "id": "letterboxd-review-1620305231",
     "title": "Moonrise Kingdom",
     "year": 2012,
