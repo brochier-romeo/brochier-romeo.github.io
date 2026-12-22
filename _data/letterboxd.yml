@@ -2,6 +2,16 @@
 # New entries are merged in automatically. To hide one, delete it here; add your own by hand without an "id".
 [
   {
+    "id": "letterboxd-review-1647007661",
+    "title": "There's Something About Mary",
+    "year": 1998,
+    "reviewed": "2026-12-22T21:30:42Z",
+    "url": "https://letterboxd.com/bro_romeo/film/theres-something-about-mary/",
+    "html": "<p>There’s a lot of 90s humor happening and I’m not sure how to feel about it… </p><p>Parents told me it’s the first of these kind of clusterfuck-y rom coms where it all kind of turns out well but yeah subsequent movies in the genre are more refined for sure</p>",
+    "rating": 2.5,
+    "watched": "2026-12-22"
+  },
+  {
     "id": "letterboxd-review-1646425955",
     "title": "The Man with the Bag",
     "year": 2026,
