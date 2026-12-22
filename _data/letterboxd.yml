@@ -2,13 +2,23 @@
 # New entries are merged in automatically. To hide one, delete it here; add your own by hand without an "id".
 [
   {
+    "id": "letterboxd-review-1646425955",
+    "title": "The Man with the Bag",
+    "year": 2026,
+    "reviewed": "2026-12-22T16:11:32Z",
+    "url": "https://letterboxd.com/bro_romeo/film/the-man-with-the-bag/",
+    "html": "<p>The truest form of christmas slop action movie but no muscle fanservice even though it’s Alan Richtson and Arnold Schwarzenegger</p>",
+    "rating": 2,
+    "watched": "2026-12-22"
+  },
+  {
     "id": "letterboxd-review-1632830859",
     "title": "Avengers: Doomsday",
     "year": 2026,
     "reviewed": "2026-12-16T02:48:01Z",
     "url": "https://letterboxd.com/bro_romeo/film/avengers-doomsday/",
     "html": "<p>Shang Chi and Gambit are such a power couple omg</p>",
-    "rating": 4,
+    "rating": 3.5,
     "watched": "2026-12-16"
   },
   {
